@@ -1,32 +1,47 @@
-# EmStat 4PP
+# EmStat Pico 4PP
 
-A Windows-only Flutter application shell organized around feature views and
-ViewModels.
+A Windows-only Flutter application shell for the EmStat Pico 4PP instrument, with an
+ImmunoTronics visual identity and a simplified workspace navigation.
+
+## Interface
+
+- `Overview` presents device status and shortcuts to the main work areas.
+- `Measurement` groups the 4PP and van der Pauw screens under one area.
+- `History` lists completed measurements, auto-saves them locally, and exports one or all records as JSON.
+- `Switches` and `Terminal` remain available as separate work areas.
+- The layout adapts to narrower windows by collapsing the side navigation.
 
 ## Project structure
 
-- `lib/app/` composes the application and its tab navigation.
+- `lib/app/` composes the application, navigation, theme, and shared UI elements.
 - `lib/core/` contains the shared `UsbPort` and `EmStatDevice` classes.
 - `lib/features/<feature>/` contains each feature's view and ViewModel.
+- `assets/brand/` contains the ImmunoTronics logo.
 
-## Tabs
+## Device functionality
 
-The application currently provides `README`, `Terminal`, `Switches`, `4pp`,
-and `vdP` tabs. The `README` tab is a placeholder, and the feature tabs are UI
-scaffolds. Hardware communication and measurement operations are not
-implemented yet.
+The repository currently provides UI scaffolding. USB communication, device
+control, measurement execution, and terminal commands are not implemented.
+The measurement-related core classes and ViewModels are kept separate from the
+UI so they can be implemented later without coupling them to the presentation
+layer.
+
+The history view model accepts completed records through
+`addCompletedMeasurement`. When the measurement runner is implemented, it must
+send each finished 4PP or van der Pauw record to this method for auto-save and
+history display. Auto-saved history is stored in the current user's
+`%APPDATA%\ImmunoTronics\EmStat Pico 4PP\measurement_history.json` file.
+Manual exports are written to `Documents\EmStat Pico 4PP\Exports`.
 
 The project currently targets Windows and does not include Android platform
 configuration.
 
-## Shared objects
+## Authors
 
-`EmStatApp` creates one `UsbPort` and one `EmStatDevice` at startup. The device
-receives the port instance. The application also creates the ViewModels for all
-five tabs. `ReadmeViewModel` has no port or device dependency.
-`TerminalViewModel` receives the same port; `SwitchesViewModel`,
-`FourPpViewModel`, and `VdpViewModel` receive the same device. All views receive
-only their ViewModels and have no direct dependency on the port or device.
-The application calls `dispose()` on these ViewModels, then the device, and
-finally the port when closing normally or removing the app widget.
-Both classes currently contain no communication logic.
+- Jarosław Judek — <jjudek@immunotronics.net>
+- Marcin Szymon Filipiak — <msfilipiak@immunotronics.net>
+
+## License
+
+This is open source software licensed under the BSD 3-Clause License. See
+[LICENSE](LICENSE) for the license terms.
